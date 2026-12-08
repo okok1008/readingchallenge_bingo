@@ -423,6 +423,9 @@
       z-index: 50;
       padding: 16px;
     }
+    #pinModal.modal-backdrop {
+      z-index: 90;
+    }
     .modal-backdrop.open {
       display: flex;
     }
@@ -2027,8 +2030,13 @@
     }
 
     // Modal Utilities
+    let topModalZ = 60;
     function openModal(id) {
-      document.getElementById(id).classList.add('open');
+      const el = document.getElementById(id);
+      if (!el) return;
+      topModalZ += 1;
+      el.style.zIndex = id === 'pinModal' ? '120' : String(topModalZ);
+      el.classList.add('open');
     }
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
