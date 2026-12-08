@@ -49,6 +49,7 @@ jobs:
               fi
             done
           fi
+          find android/app/src/main/res -type f -name "*.webp" -delete || true
 
       - name: Grant camera permission in AndroidManifest.xml
         run: |
