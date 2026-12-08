@@ -37,6 +37,19 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Apply custom app icon
+        run: |
+          if [ -f icon.png ]; then
+            sudo apt-get update && sudo apt-get install -y imagemagick
+            for dir in android/app/src/main/res/mipmap-*; do
+              if [ -d "$dir" ]; then
+                convert icon.png -resize 192x192 "$dir/ic_launcher.png"
+                convert icon.png -resize 192x192 "$dir/ic_launcher_round.png"
+                convert icon.png -resize 192x192 "$dir/ic_launcher_foreground.png"
+              fi
+            done
+          fi
+
       - name: Grant camera permission in AndroidManifest.xml
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
