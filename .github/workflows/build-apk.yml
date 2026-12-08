@@ -41,6 +41,8 @@ jobs:
         run: |
           if [ -f icon.png ]; then
             sudo apt-get update && sudo apt-get install -y imagemagick
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            find android/app/src/main/res -type f -name "*.webp" -delete || true
             for dir in android/app/src/main/res/mipmap-*; do
               if [ -d "$dir" ]; then
                 convert icon.png -resize 192x192 "$dir/ic_launcher.png"
@@ -49,7 +51,6 @@ jobs:
               fi
             done
           fi
-          find android/app/src/main/res -type f -name "*.webp" -delete || true
 
       - name: Grant camera permission in AndroidManifest.xml
         run: |
